@@ -118,8 +118,6 @@ DB[:users].slave.where(email: "test@test.com") # executes on a slave server
 
 Enable: `DB.extension :synchronize`
 
-Requires: `DB.extension :sql_comments`
-
 Plugin for using transaction advisory locks for application-level mutexes.
 
 Example:

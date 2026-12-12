@@ -5,7 +5,7 @@ $LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
 
 Gem::Specification.new do |spec|
   spec.name = "umbrellio-sequel-plugins"
-  spec.version = "1.0.0"
+  spec.version = "0.20.0"
   spec.required_ruby_version = ">= 3.3"
 
   spec.authors = ["Team Umbrellio"]

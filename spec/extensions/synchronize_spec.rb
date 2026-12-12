@@ -58,13 +58,11 @@ RSpec.describe "syncronize" do
       DB.loggers.delete(logger)
     end
 
-    it "requires sql_comments to be loaded into the database" do
+    it "loads sql_comments into the database on its own" do
       db = Sequel.connect(DB.uri)
+      expect(db.dataset).not_to respond_to(:comment)
+
       db.extension :synchronize
-
-      expect { db.synchronize_with(:ruby) { nil } }.to raise_error(NoMethodError, /comment/)
-
-      db.extension :sql_comments
       expect(db.synchronize_with(:ruby, :forever) { :result }).to eq(:result)
     ensure
       db.disconnect

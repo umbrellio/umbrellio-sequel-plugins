@@ -62,10 +62,13 @@ module Sequel
       # The key is only there for readability of logs and pg_stat_activity. It must never be
       # interpolated into the SQL as is: sql_comments squashes all whitespace (including newlines)
       # into a single space, so the key can't escape the line comment.
-      # Requires the sql_comments extension to be loaded into the database.
       self["SELECT pg_try_advisory_xact_lock(?)", hash].comment(key).get
     end
   end
 
-  Database.register_extension(:synchronize, Synchronize)
+  # Dataset#comment used for the lock key comes from sql_comments, so load it along with synchronize
+  Database.register_extension(:synchronize) do |db|
+    db.extension(:sql_comments)
+    db.extend(Synchronize)
+  end
 end

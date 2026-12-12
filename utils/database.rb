@@ -15,9 +15,7 @@ DB.extension :currency_rates
 DB.extension :pg_tools
 DB.extension :slave
 DB.extension :set_local
-
-DB.extension :sql_comments
-DB.extension :synchronize # IMPORTANT: depends on sql_comments
+DB.extension :synchronize
 
 Sequel.extension :deferrable_foreign_keys
 Sequel.extension :fibered_connection_pool
