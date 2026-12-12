@@ -125,7 +125,7 @@ Example:
 ```ruby
 DB.synchronize_with([:ruby, :forever]) { p "Hey, I'm in transaction!"; sleep 5 }
 # => BEGIN
-# => SELECT pg_try_advisory_xact_lock(3764656399) -- 'ruby-forever'
+# => SELECT pg_try_advisory_xact_lock(3764656399) -- ruby-forever
 # => COMMIT
 ```
 
