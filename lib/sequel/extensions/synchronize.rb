@@ -19,7 +19,7 @@ module Sequel
     #   DB.synchronize_with([:ruby, :forever]) { p "Hey, I'm in transaction!"; sleep 5 }
     # @db_output
     # => BEGIN
-    # => SELECT pg_try_advisory_xact_lock(3764656399) -- 'ruby-forever'
+    # => SELECT pg_try_advisory_xact_lock(3764656399) -- ruby-forever
     # => COMMIT
     def synchronize_with(*args, timeout: 10, savepoint: false, skip_if_locked: false)
       key = lock_key_for(args)
@@ -59,9 +59,16 @@ module Sequel
     end
 
     def acquire_lock(key, hash)
-      self["SELECT pg_try_advisory_xact_lock(?) -- ?", hash, key].get
+      # The key is only there for readability of logs and pg_stat_activity. It must never be
+      # interpolated into the SQL as is: sql_comments squashes all whitespace (including newlines)
+      # into a single space, so the key can't escape the line comment.
+      self["SELECT pg_try_advisory_xact_lock(?)", hash].comment(key).get
     end
   end
 
-  Database.register_extension(:synchronize, Synchronize)
+  # Dataset#comment used for the lock key comes from sql_comments, so load it along with synchronize
+  Database.register_extension(:synchronize) do |db|
+    db.extension(:sql_comments)
+    db.extend(Synchronize)
+  end
 end
